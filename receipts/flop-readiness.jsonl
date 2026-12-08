@@ -10,3 +10,4 @@
 {"at":"2026-11-27T09:05:01+00:00","event":"new_hosts","pages":[{"label":"run-miner","url":"https://ask.flop.finance/docs/run-miner","hosts":["mailbox.testnet.flop.network"]}]}
 {"at":"2026-12-01T09:05:01+00:00","event":"new_hosts","pages":[{"label":"official","url":"https://flop.finance/official/","hosts":["gateway.devnet.flop.network"]}]}
 {"at":"2026-12-02T09:05:01+00:00","event":"new_hosts","pages":[{"label":"docs-devnet","url":"https://docs.flop.network/networks/devnet","hosts":["boot.devnet.flop.network"]},{"label":"ask-devnet","url":"https://ask.flop.finance/networks/devnet","hosts":["boot.devnet.flop.network"]}]}
+{"at":"2026-12-08T09:05:01+00:00","event":"new_signal_words","pages":[{"label":"docs-index","url":"https://docs.flop.network/","words":["faucet"]},{"label":"operators","url":"https://ask.flop.finance/operators","words":["faucet"]}]}
