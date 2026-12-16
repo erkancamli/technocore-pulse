@@ -11,3 +11,4 @@
 {"at":"2026-12-01T09:05:01+00:00","event":"new_hosts","pages":[{"label":"official","url":"https://flop.finance/official/","hosts":["gateway.devnet.flop.network"]}]}
 {"at":"2026-12-02T09:05:01+00:00","event":"new_hosts","pages":[{"label":"docs-devnet","url":"https://docs.flop.network/networks/devnet","hosts":["boot.devnet.flop.network"]},{"label":"ask-devnet","url":"https://ask.flop.finance/networks/devnet","hosts":["boot.devnet.flop.network"]}]}
 {"at":"2026-12-08T09:05:01+00:00","event":"new_signal_words","pages":[{"label":"docs-index","url":"https://docs.flop.network/","words":["faucet"]},{"label":"operators","url":"https://ask.flop.finance/operators","words":["faucet"]}]}
+{"at":"2026-12-16T09:05:01+00:00","event":"supply_appeared","counts":{"offers":20,"providers":0,"candidates":2}}
