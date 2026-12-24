@@ -1,7 +1,7 @@
 {
   "artifact_url": "https://github.com/erkancamli/technocore-pulse",
-  "commit": "e443917da9958035f45b431890a2e2e36e4ae271",
+  "commit": "44ee012ec6e1e9b144ded7d80045128ef7f87af4",
   "did": "did:key:z6MkgKZSjmokZLMk3G8Edq6ra4Vpx21DV2SpRDVSs27thHyM",
   "schema": "technocore-contribution-proof-v1",
-  "signature": "nmBmjE8D0mAbxk40bbgqnHTeE9eNuoefA7iA8Wm-jME7hqp9r0wx5y2_heq3LLHGoKWFhUAfbEERWcYlDPhdDQ"
+  "signature": "ezscckgiy-I1nsSi3UtTYrlah6uLLpEcSvlLkzYh_P9-FfinEiqsWMfjsf45a2wW0j6BhxORBuMW_6kXGRTuCQ"
 }
