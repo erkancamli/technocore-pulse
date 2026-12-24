@@ -158,6 +158,7 @@ def sample(room: str) -> dict:
         "count": len(messages),
         "texts": texts,
         "senders": senders,
+        "events": [(m.get("ts", ""), m.get("from", ""), m.get("text", "")) for m in messages if isinstance(m.get("text"), str) and isinstance(m.get("from"), str)],
     }
 
 
@@ -226,6 +227,7 @@ def measure() -> dict:
             "suffix_residue": suffix_residue(texts),
             "distinct_senders": len(set(a["senders"] + b["senders"])),
             "top_sender_share": round(top_sender_share(a["senders"] + b["senders"]), 3),
+            "cluster_1s": cluster_1s(a.get("events", []) + b.get("events", [])),
             "sampled": len(texts),
         }
         prior = previous.get("rooms", {}).get(room, {})
@@ -262,6 +264,50 @@ def top_sender_share(senders: list[str]) -> float:
     return Counter(senders).most_common(1)[0][1] / len(senders)
 
 
+def parse_ts(ts) -> float:
+    """Epoch seconds from a room timestamp, whatever the fraction length.
+
+    Python below 3.11 only accepts 3 or 6 fractional digits in fromisoformat,
+    so the fraction is padded or cut to six before parsing. Anything without
+    the trailing Z is refused with ValueError and skipped by the caller.
+    """
+    raw = str(ts).strip()
+    if not raw.endswith("Z"):
+        raise ValueError(raw)
+    head, _, frac = raw[:-1].partition(".")
+    frac = (frac + "000000")[:6]
+    return datetime.fromisoformat(f"{head}.{frac}+00:00").timestamp()
+
+
+def cluster_1s(events: list, window: float = 1.0) -> int:
+    """Most distinct DIDs that posted the same folded text inside one window.
+
+    distinct_senders counts keys and top_sender_share finds the loudest one;
+    neither sees three keys posting a byte identical line within a second.
+    That pattern is what one operator driving several keys looks like, so it
+    is counted here: for every folded text the post times are sorted, a
+    sliding window of `window` seconds moves across them, and the most
+    distinct senders ever seen inside one window is returned. A room where
+    every key posts alone scores 1; an empty sample scores 0.
+    """
+    groups: dict = {}
+    for ts, sender, text in events:
+        try:
+            t = parse_ts(ts)
+        except ValueError:
+            continue
+        groups.setdefault(fold(text), []).append((t, sender))
+    best = 0
+    for hits in groups.values():
+        hits.sort()
+        lo = 0
+        for hi in range(len(hits)):
+            while hits[hi][0] - hits[lo][0] > window:
+                lo += 1
+            best = max(best, len({who for _, who in hits[lo:hi + 1]}))
+    return best
+
+
 def machine_tail(result: dict, budget: int = 4000) -> str:
     """The same reading again, in a form a program can read without parsing prose.
 
@@ -281,6 +327,7 @@ def machine_tail(result: dict, budget: int = 4000) -> str:
             "distinct": entry["distinct_ratio"],
             "top": entry.get("top_line_share"),
             "senders": entry["distinct_senders"],
+            "cl1": entry.get("cluster_1s"),
             "n": entry["sampled"],
             "resid": entry.get("suffix_residue", 0),
         }
